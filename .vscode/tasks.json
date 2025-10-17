@@ -1,0 +1,37 @@
+{
+  // VS Code tasks for setting up a venv and running the app with python3
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Setup venv (once)",
+      "type": "shell",
+      "command": "if [ ! -x .venv/bin/python3 ]; then python3 -m venv .venv; fi; ./.venv/bin/python3 -m pip install -U pip; ./.venv/bin/pip install -r requirements.txt",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Run app",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/bin/python3",
+      "args": [
+        "src/main.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "group": "build"
+    },
+    {
+      "label": "Run app (auto-setup)",
+      "type": "shell",
+      "command": "if [ ! -x .venv/bin/python3 ]; then python3 -m venv .venv; fi; ./.venv/bin/python3 -m pip install -r requirements.txt; ./.venv/bin/python3 src/main.py",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    }
+  ]
+}

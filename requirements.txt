@@ -1,0 +1,5 @@
+PySide6>=6.6
+huggingface_hub>=0.24
+requests>=2.31
+qasync>=0.26.0
+beautifulsoup4>=4.12
